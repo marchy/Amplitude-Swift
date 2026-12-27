@@ -58,6 +58,9 @@ public class Configuration {
     /// Disabling restoration clears the saved user ID and retains the existing device ID and event queue.
     public var restoreUserId = true
 
+    /// Plugins to install before the SDK starts observing app lifecycle events.
+    public var initialPlugins: [any UniversalPlugin] = []
+
     /// Device id to identify events with, applied before any autocaptured event is
     /// generated. See ``userId`` for why this is preferable to `setDeviceId` after
     /// `init`. When nil, the SDK reuses the persisted device id, falling back to
