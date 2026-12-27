@@ -61,6 +61,9 @@ public class Configuration {
     /// Plugins to install before the SDK starts observing app lifecycle events.
     public var initialPlugins: [any UniversalPlugin] = []
 
+    /// Supplies extra Application Opened properties synchronously when the SDK observes the app opening.
+    public var applicationOpenedProperties: (() -> [String: Any])?
+
     /// Device id to identify events with, applied before any autocaptured event is
     /// generated. See ``userId`` for why this is preferable to `setDeviceId` after
     /// `init`. When nil, the SDK reuses the persisted device id, falling back to
